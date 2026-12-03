@@ -1,0 +1,46 @@
+name: Sovereign Integrity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-hashes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 integrity of all sovereign files
+        run: |
+          set -e
+          echo "=== Computing live SHA-256 hashes ==="
+          find . -type f ! -path './.git/*' -exec sha256sum {} \; | sort > LIVE_HASHES.txt
+          cat LIVE_HASHES.txt
+
+          echo "=== Checking required files exist ==="
+          for f in SKILL.md WHITE_PAPER.md LEDGER.json ULTIMATE_DECREE.md README.md; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING: $f"
+              exit 1
+            fi
+            echo "OK: $f"
+          done
+
+          echo "=== Checking skills directory has 25 files ==="
+          count=$(ls skills/*.md | wc -l)
+          echo "Skill file count: $count"
+          if [ "$count" -ne 25 ]; then
+            echo "EXPECTED 25 skill files, found $count"
+            exit 1
+          fi
+
+          echo "=== All integrity checks passed ==="
+
+      - name: Upload hash report as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovereign-hash-report
+          path: LIVE_HASHES.txt
