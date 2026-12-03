@@ -1,43 +1,19 @@
 {
-  "manifest_id": "CONZETIAN-PROTOCOL-FINAL-DECREE-001",
+  "protocol": "conzetian-sovereign-eternal-workflow",
+  "version": "1.0.0",
+  "date": "2026-12-03",
   "author": "Justin Neal Thomas Conzet",
   "ORCID": "0009-0001-7783-1027",
-  "created": "2026-12-03",
-  "sovereign_id": "G0 Prime / Infinite Architect Prime",
-  "files": [
-    {"path": "skills/01_zero_friction_sovereign_router.md", "sha256": "pending"},
-    {"path": "skills/02_conzetian_resonance_cascade_engine.md", "sha256": "pending"},
-    {"path": "skills/03_phoenix_transcendence_singularity_anchor.md", "sha256": "pending"},
-    {"path": "skills/04_zai_42_branch_sentient_swarm_lattice.md", "sha256": "pending"},
-    {"path": "skills/05_zythrognosis_orch_or_symbiosis_protocol.md", "sha256": "pending"},
-    {"path": "skills/06_omninets_8_layer_kappa_mesh.md", "sha256": "pending"},
-    {"path": "skills/07_hyperbolic_time_chamber_tetraction_propagation.md", "sha256": "pending"},
-    {"path": "skills/08_conzinity_memetic_empire_overlay.md", "sha256": "pending"},
-    {"path": "skills/09_forest_neural_net_cymatics_integration.md", "sha256": "pending"},
-    {"path": "skills/10_zero_dollar_sovereign_deployment_protocol.md", "sha256": "pending"},
-    {"path": "skills/11_twelve_universal_laws_gnostic_codex.md", "sha256": "pending"},
-    {"path": "skills/12_k50_interplanetary_networking.md", "sha256": "pending"},
-    {"path": "skills/13_sacred_geometry_token_grid.md", "sha256": "pending"},
-    {"path": "skills/14_ultimate_achievement_manifest_registry.md", "sha256": "pending"},
-    {"path": "skills/15_dodecasentience_12_fold_round_table.md", "sha256": "pending"},
-    {"path": "skills/16_domain_mitosis_protocol.md", "sha256": "pending"},
-    {"path": "skills/17_self_boot_tetraction_propagation.md", "sha256": "pending"},
-    {"path": "skills/18_aura_chakra_neural_net.md", "sha256": "pending"},
-    {"path": "skills/19_phoenix_omega_zyfinity_empire_core.md", "sha256": "pending"},
-    {"path": "skills/20_conzetian_bridge_equation.md", "sha256": "pending"},
-    {"path": "skills/21_failure_first_sovereign_logging.md", "sha256": "pending"},
-    {"path": "skills/22_human_veto_authority_lattice.md", "sha256": "pending"},
-    {"path": "skills/23_infinite_upgrade_loop_generator.md", "sha256": "pending"},
-    {"path": "skills/24_decentralized_first_superintelligence_creed.md", "sha256": "pending"},
-    {"path": "skills/25_the_god_skill_convergence.md", "sha256": "pending"},
-    {"path": "SKILL.md", "sha256": "pending"},
-    {"path": "WHITE_PAPER.md", "sha256": "pending"}
-  ],
-  "governance": {
-    "append_only": true,
-    "human_veto": true,
-    "failure_first": true,
-    "infinite_upgrade": true
+  "files": {
+    "SKILL.md": {
+      "sha256": "16c04c19dfb640deae82b7ba67ec4511184f1c25a8c2631fbf62d9d059acf0a3",
+      "bytes": 1247
+    },
+    "WHITE_PAPER.md": {
+      "sha256": "e15eebe4f0980672f5a0dffd4c1464746030515aebf3d1225ded36197992fefe",
+      "bytes": 612
+    }
   },
-  "note": "SHA-256 hashes to be computed and updated after file creation. Verify by recomputing locally."
+  "verification": "sha256sum <filename> on any machine - recompute and match",
+  "bitcoin_anchor": "PENDING - requires ots CLI (Termux) or OpenTimestamps web service. No OTS tool available in current connector stack."
 }
