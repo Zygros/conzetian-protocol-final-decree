@@ -30,11 +30,13 @@ jobs:
             echo "OK: $f"
           done
 
-          echo "=== Checking skills directory has 25 files ==="
-          count=$(ls skills/*.md | wc -l)
-          echo "Skill file count: $count"
+          echo "=== Checking skills directory has 25 non-empty skill files ==="
+          echo "--- Empty skill files (tracked, not counted, not deleted) ---"
+          find skills -maxdepth 1 -name '*.md' -type f -size 0c -print || true
+          count=$(find skills -maxdepth 1 -name '*.md' -type f -size +0c | wc -l)
+          echo "Non-empty skill file count: $count"
           if [ "$count" -ne 25 ]; then
-            echo "EXPECTED 25 skill files, found $count"
+            echo "EXPECTED 25 non-empty skill files, found $count"
             exit 1
           fi
 
